@@ -1,0 +1,11 @@
+name: 'QueueManager'
+main: 'com.sm10259.queuemanager.QueueManager'
+version: '0.1.0'
+api-version: '1.14'
+
+author: Sarah Myerson
+description: Create queues to manage access to a ride or area.
+
+commands:
+    queue:
+        description: Base command for Queues.
