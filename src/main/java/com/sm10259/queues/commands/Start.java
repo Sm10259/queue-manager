@@ -39,7 +39,7 @@ public class Start extends QueueCommand
 			return;
 		}
 		
-		new QueueManager(args[0]).start();
+		new QueueManager(sender).start(args[0]);
 		
 		return;
 	}

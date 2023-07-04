@@ -9,20 +9,23 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
+import com.sm10259.queues.tasks.TaskManager;
+
 public class QueueManager
 {
-	private String queue_name;
+	private CommandSender sender;
 	
-	public QueueManager(String queue_name)
+	public QueueManager(CommandSender _sender)
 	{
-		this.queue_name = queue_name;
+		this.sender = _sender;
 	}
 	
-	public void start()
+	public void start(String queue_name)
 	{
 		int time;
 		int total_groups;
 		int group_size;
+		String data;
 		
 		File file = new File(AttractionQueues.getInstance().getDataFolder() + File.separator + "queues" + File.separator + queue_name + ".yml");
 		
@@ -33,11 +36,10 @@ public class QueueManager
 		time = config.getInt("waiter");
 		total_groups = config.getInt("total_groups");
 		group_size = config.getInt("group_size");
+		data = config.getString("data");
 		
-		//Bukkit.getScheduler().unT
-		//BukkitTask taskID = Bukkit.getScheduler().runTaskLater(AttractionQueues.getInstance(),
-		//		() -> run(), time * 20);
-		
+		//TaskManager.scheduleTask(time);
+		TaskManager.newData(data).newSender(sender).instance(AttractionQueues.getInstance()).scheduleTask(time);
 	}
 	
 	public void run(CommandSender sender, FileConfiguration config)
