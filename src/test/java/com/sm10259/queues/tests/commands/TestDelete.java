@@ -1,7 +1,5 @@
 package com.sm10259.queues.tests.commands;
 
-import org.bukkit.configuration.file.FileConfiguration;
-
 import org.junit.Before;
 import org.junit.After;
 import org.junit.Test;
@@ -19,8 +17,6 @@ public class TestDelete
     private ServerMock server;
     private AttractionQueues plugin;
     private PlayerMock player;
-    
-    private FileConfiguration config;
 
     @Before
     public void setUp()
@@ -30,9 +26,6 @@ public class TestDelete
         
         // Load the plugin.
         plugin = MockBukkit.load(AttractionQueues.class);
-        
-        // Load the config.
-        config = plugin.getConfig();
         
         player = server.addPlayer();
     }
