@@ -14,7 +14,8 @@ public class Feedback
         this.message = _message;
     }
 	
-	public static Feedback message(String _message) {
+	public static Feedback message(String _message)
+	{
         return new Feedback(_message);
     }
 

@@ -67,7 +67,7 @@ public class Create extends QueueCommand
 		config.set("group_size", 10);
 		config.set("auto_start", true);
 		config.set("start_delay", 10);
-		config.set("waiter", 60);
+		config.set("waiter", 10);
 		config.set("enabled", true);
 		
 		try
