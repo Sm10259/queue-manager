@@ -4,8 +4,10 @@ import java.io.File;
 import java.util.List;
 
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 
 public class QueueManager
 {
@@ -36,18 +38,11 @@ public class QueueManager
 		//BukkitTask taskID = Bukkit.getScheduler().runTaskLater(AttractionQueues.getInstance(),
 		//		() -> run(), time * 20);
 		
-		Bukkit.getScheduler().runTaskLater(AttractionQueues.getInstance(), new Runnable()
-		{
-            public void run()
-            {
-                return;
-            }
-
-        }, 36000);
 	}
 	
-	public void run()
+	public void run(CommandSender sender, FileConfiguration config)
 	{
+		((Player) sender).performCommand(config.getString("data"));
 		return;
 	}
 	
@@ -55,4 +50,4 @@ public class QueueManager
 	{
 		
 	}
-}
+} 
