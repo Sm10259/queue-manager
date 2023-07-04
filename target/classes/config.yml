@@ -1,0 +1,44 @@
+# QueueManager Configuration
+
+# ----------------
+# MESSAGE PLACEHOLDERS
+# %queue_name% - Queue name.
+# %position% - Player's position in the queue.
+# %size% - Size of the queue.
+# %time_left% - Time remaining, in seconds, until player is teleported.
+# ----------------
+
+# Configure the chat messages that are sent to players waiting in line.
+messages:
+    join: "You have joined the queue for %queue_name%. You are in position %position% out of %size%."
+    leave: "You have left the queue for %queue_name%."
+    positon_change: "You are now in position %position% for %queue_name%"
+    group_call: "Your group has been called for %queue_name%!"
+    wait_time: "The current wait time is: %time_left% seconds"
+
+# When a queue is first created, these are the default values that are populated.
+defaults:
+    # How many groups should the queue hold?
+    total_groups: 2
+    
+    # How large should each group be?
+    group_size: 10
+    
+    # When a player is called, should they be teleported to the coordinates?
+    auto_tp: false
+    
+    # When a player joins an empty queue, should it automatically begin
+    # the delayed start timer to allow more players to join the queue?
+    # Setting to false will require the /queue start command to begin the group calling.
+    auto_start: true
+    
+    # Time in seconds from when the queue is started or /queue start command is executed,
+    # to when the first group is called.
+    # Setting this to a number <= 0 will disable the delay.
+    start_delay: 10
+    
+    # Time in seconds between when groups are called.
+    # Setting this to a number <= 0 will disable the cool down and everyone
+    # in the queue will be called in order of their position.
+    cool_down: 60
+    

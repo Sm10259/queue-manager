@@ -1,0 +1,44 @@
+{
+  "chatTag": "AttractionQueues",
+  
+  "alreadyInQueue": "You have already joined this queue.",
+  "queueJoined": "Successfully joined the queue!",
+  "queueNotFound": "Queue does not exist.",
+  "notInQueue": "You have not joined this queue.",
+  
+  "commandNotFound": "Command does not exist.",
+  "commandTooFewArguments": "You did not give enough arguments.",
+  "commandNoData": "No data found!",
+  "commandOnlyInGame": "Only in-game users can use this command.",
+  "commandInferiorZero": "Number can not be less than 0.",
+  "commandNoNumber": "That is not a number.",
+  "commandSignNotFound": "Sign not found.",
+  "commandInvalidSignLocation": "Cannot create sign on your location.",
+  "commandInvalidLocation": "Location is invalid.",
+  "commandIncorrectSignType": "Incorrect sign type.",
+  "commandVersion": "You are currently using version: %%VERSION",
+  
+  "cannotCreateSign": "You cannot create a AttractionQueue sign on this block.",
+  "queueCreated": "You just created a new queue!",
+  "waitTimeCreated": "You just created a new wait time sign!",
+  "parentCreated": "Parent queue was created.",
+  "parentDestroyed": "Parent queue was removed.",
+  "childCreated": "Child queue was created.",
+  "childDestroyed": "Child queue was removed.",
+  "queueRemoved": "Queue deleted.",
+  "queueReset": "Queue was reset.",
+  "queueStarted": "Queue was successfully started.",
+  "queueStopped": "Stopped the queue.",
+  "signDestroyed": "Successfully deleted this sign.",
+  "noChannelName": "No channel name has been given.",
+  "invalidChars": "The sign contains characters that are not allowed in a channel name.",
+  "internalError": "An internal error occured.",
+
+  "permissionGeneral": "You do not have the permissions to do this.",
+  "permissionCreateQueue": "You are not allowed to create a queue.",
+  "permissionCreateSign": "You are not allowed to create this sign.",
+  "permissionDestroySign": "You are not allowed to destroy this sign.",
+
+  "newUpdate": "There is an update available! You can download version %%NEWVERSION over here: %%URL",
+  "changelog": "Changelog"
+}

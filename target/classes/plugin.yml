@@ -1,5 +1,5 @@
-name: 'QueueManager'
-main: 'com.sm10259.queuemanager.QueueManager'
+name: 'AttractionQueues'
+main: 'com.sm10259.queues.AttractionQueues'
 version: '0.1.0'
 api-version: '1.14'
 
