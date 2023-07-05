@@ -24,6 +24,7 @@ public class CommandManager implements CommandExecutor
 		cmds = new ArrayList<QueueCommand>();
         cmds.add(new Create());
         cmds.add(new Delete());
+        cmds.add(new Edit());
         cmds.add(new Help());
         cmds.add(new Join());
         cmds.add(new Leave());
