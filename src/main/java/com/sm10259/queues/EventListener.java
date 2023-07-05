@@ -36,7 +36,7 @@ public class EventListener implements Listener
 				if (sign.getLine(0).equalsIgnoreCase("§1[Queue]"))
 				{
 					String queue_name = sign.getLine(1);
-					new Join().join(e.getPlayer().getName(), queue_name, (CommandSender) e.getPlayer());
+					new Join().join(queue_name, e.getPlayer().getName(), (CommandSender) e.getPlayer());
 				}
 				
 				else if (sign.getLine(0).equalsIgnoreCase("§1[Wait Time]"))

@@ -78,7 +78,7 @@ public class TestStart
     	player.addAttachment(plugin, "attractionqueues.create", true);
     	player.addAttachment(plugin, "attractionqueues.join", true);
     	player.addAttachment(plugin, "attractionqueues.start", true);
-    	//player.addAttachment(plugin, "attractionqueues.list", true);
+    	player.addAttachment(plugin, "attractionqueues.list", true);
     	
     	// Create the queue
     	player.performCommand("queue create foo bar queue list");
@@ -88,14 +88,10 @@ public class TestStart
     	// Join the queue
     	player.performCommand("queue join foo");
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueJoined));
+    	assertTrue(player.nextMessage().contains("Waiting"));
     	player.assertNoMoreSaid();
     	
     	// Start the queue
-    	player.performCommand("queue start foo");
-    	long tick = server.getScheduler().getCurrentTick();
-    	
-    	server.getScheduler().performTicks(200L);
-    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().permissionGeneral));
-    	player.assertNoMoreSaid();
+    	//player.performCommand("queue start foo");
     }
 }

@@ -10,6 +10,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import com.sm10259.queues.AttractionQueues;
+import com.sm10259.queues.tasks.TaskManager;
 import com.sm10259.queues.utils.Feedback;
 
 /*
@@ -102,6 +103,17 @@ public class Join extends QueueCommand
 			.hasError(false)
 			.sender(sender)
 			.sendFeedback();
+		
+		// If autostart is enabled, spin up a runner
+		if(config.getBoolean("auto_start"))
+		{
+			int delay = config.getInt("start_delay");
+			Feedback.message("Waiting "+delay+" seconds to allow more players to join.")
+				.hasError(false)
+				.sender(sender)
+				.sendFeedback();
+			TaskManager.newData(queue_name).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleQueueStart(delay);
+		}
 		
 		return;
 	}

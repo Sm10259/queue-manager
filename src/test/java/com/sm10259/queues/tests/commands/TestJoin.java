@@ -91,7 +91,7 @@ public class TestJoin
     	player.addAttachment(plugin, "attractionqueues.join", true);
     	
     	// Create the queue
-    	player.performCommand("queue create foo bar baz");
+    	player.performCommand("queue create foo bar queue list");
     	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
     	player.assertNoMoreSaid();
@@ -100,7 +100,11 @@ public class TestJoin
     	player.performCommand("queue join foo");
     	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueJoined));
+    	assertTrue(player.nextMessage().contains("Waiting"));
     	player.assertNoMoreSaid();
+    	
+    	server.getScheduler().performTicks(200L);
+    	server.getScheduler().performOneTick();
     }
     
     @Test
@@ -120,6 +124,7 @@ public class TestJoin
     	player.performCommand("queue join foo");
     	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueJoined));
+    	assertTrue(player.nextMessage().contains("Waiting"));
     	player.assertNoMoreSaid();
     	
     	// Join the queue

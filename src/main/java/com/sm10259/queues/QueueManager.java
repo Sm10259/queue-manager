@@ -38,14 +38,28 @@ public class QueueManager
 		group_size = config.getInt("group_size");
 		data = config.getString("data");
 		
-		//TaskManager.scheduleTask(time);
-		TaskManager.newData(data).newSender(sender).instance(AttractionQueues.getInstance()).scheduleTask(time);
+		TaskManager.newData(data).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(time);
 	}
 	
-	public void run(CommandSender sender, FileConfiguration config)
+	public void startNoDelay(String queue_name)
 	{
-		((Player) sender).performCommand(config.getString("data"));
-		return;
+		int time;
+		int total_groups;
+		int group_size;
+		String data;
+		
+		File file = new File(AttractionQueues.getInstance().getDataFolder() + File.separator + "queues" + File.separator + queue_name + ".yml");
+		
+		// Loading the config and retrieving the player list
+		FileConfiguration config = YamlConfiguration.loadConfiguration(file);
+		List<String> playerList = config.getStringList("players");
+		
+		time = config.getInt("waiter");
+		total_groups = config.getInt("total_groups");
+		group_size = config.getInt("group_size");
+		data = config.getString("data");
+		
+		TaskManager.newData(data).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(0);
 	}
 	
 	public void stop()

@@ -123,6 +123,7 @@ public class TestLeave
     	// Join the queue
     	player.performCommand("queue join foo");
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueJoined));
+    	assertTrue(player.nextMessage().contains("Waiting"));
     	player.assertNoMoreSaid();
     	
     	// Leave the queue
