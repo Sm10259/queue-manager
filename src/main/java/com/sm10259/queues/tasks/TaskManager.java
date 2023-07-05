@@ -2,6 +2,7 @@ package com.sm10259.queues.tasks;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.bukkit.Bukkit;
@@ -62,6 +63,7 @@ public class TaskManager
 				// Loading the config and retrieving the player list.
 				FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 				List<String> playerList = config.getStringList("players");
+				List<Integer> playerPositions = new ArrayList<Integer>();
 				
 				// Retrieve queue parameters.
 				int total_groups = config.getInt("total_groups");
@@ -88,9 +90,12 @@ public class TaskManager
 	        		// Have the player execute the command associated with the queue.
 					player.performCommand(data);
 					
-					// Delete the current player.
-					playerList.remove(i);
+					// Record the position of the current player.
+					playerPositions.add(i);
 				}
+				
+				// Delete the players who were called
+				playerList.removeAll(playerPositions);
 				
 				config.set("players", playerList);
 				

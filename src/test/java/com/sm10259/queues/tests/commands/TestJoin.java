@@ -91,7 +91,7 @@ public class TestJoin
     	player.addAttachment(plugin, "attractionqueues.join", true);
     	
     	// Create the queue
-    	player.performCommand("queue create foo bar queue list");
+    	player.performCommand("queue create foo");
     	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
     	player.assertNoMoreSaid();
@@ -115,7 +115,7 @@ public class TestJoin
     	player.addAttachment(plugin, "attractionqueues.join", true);
     	
     	// Create the queue
-    	player.performCommand("queue create foo bar baz");
+    	player.performCommand("queue create foo");
     	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
     	player.assertNoMoreSaid();

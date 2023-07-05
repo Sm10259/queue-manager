@@ -22,7 +22,7 @@ public class Create extends QueueCommand
 	@Override
 	public void onCommand(CommandSender sender, String[] args)
 	{
-		if(args.length < 3)
+		if(args.length < 1)
 		{
 			Feedback.message(AttractionQueues.getStrings().commandTooFewArguments)
 				.hasError(true)
@@ -52,17 +52,17 @@ public class Create extends QueueCommand
 		
 		// Store the data
 		String data_string = "";
-		for(int i = 2; i < args.length; i++)
-			data_string = (new StringBuilder()).append(data_string).append(args[i] + " ").toString();
+		//for(int i = 2; i < args.length; i++)
+		//	data_string = (new StringBuilder()).append(data_string).append(args[i] + " ").toString();
 		
 		config.set("name", args[0]);
-		config.set("type", args[1]);
-		config.set("data", data_string);
+		//config.set("type", args[1]);
 		
 		/*
 		 * THIS IS TEMPORARY UNTIL THE GUI IS BUILT
 		 */
 		// Set default values
+		config.set("command", "");
 		config.set("total_groups", 2);
 		config.set("group_size", 10);
 		config.set("auto_start", true);

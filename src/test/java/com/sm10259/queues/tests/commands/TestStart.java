@@ -72,26 +72,39 @@ public class TestStart
     }
     
     @Test
-    public void Test_Start()
+    public void Test_Start_NoAutoStart()
     {
     	// Grant permissions
     	player.addAttachment(plugin, "attractionqueues.create", true);
     	player.addAttachment(plugin, "attractionqueues.join", true);
+    	player.addAttachment(plugin, "attractionqueues.edit", true);
     	player.addAttachment(plugin, "attractionqueues.start", true);
     	player.addAttachment(plugin, "attractionqueues.list", true);
     	
     	// Create the queue
-    	player.performCommand("queue create foo bar queue list");
+    	player.performCommand("queue create foo");
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
     	player.assertNoMoreSaid();
     	
-    	// Join the queue
-    	player.performCommand("queue join foo");
-    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueJoined));
-    	assertTrue(player.nextMessage().contains("Waiting"));
+    	// Disable auto start.
+    	player.performCommand("queue edit foo auto_start false");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
     	player.assertNoMoreSaid();
     	
-    	// Start the queue
-    	//player.performCommand("queue start foo");
+    	// Add a command to the queue.
+    	player.performCommand("queue edit foo data queue list");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
+    	player.assertNoMoreSaid();
+    	
+    	// Join the queue.
+    	player.performCommand("queue join foo");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueJoined));
+    	player.assertNoMoreSaid();
+    	
+    	// Start the queue.
+    	player.performCommand("queue start foo");
+    	player.assertNoMoreSaid();
+    	server.getScheduler().performTicks(200L);
+    	assertTrue(player.nextMessage().contains("Your group has been called for"));
     }
 }

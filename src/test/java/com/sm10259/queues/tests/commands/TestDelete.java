@@ -79,7 +79,7 @@ public class TestDelete
     	player.addAttachment(plugin, "attractionqueues.create", true);
     	
     	// Create the queue
-    	player.performCommand("queue create foo bar baz");
+    	player.performCommand("queue create foo");
     	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
     	player.assertNoMoreSaid();

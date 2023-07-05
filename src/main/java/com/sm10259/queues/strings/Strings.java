@@ -25,13 +25,14 @@ public class Strings
     
     // Admin messages
     public String cannotCreateSign;
-    public String queueCreated;
     public String waitTimeCreated;
     public String parentCreated;
     public String parentDestroyed;
     public String childCreated;
     public String childDestroyed;
+    public String queueCreated;
     public String queueRemoved;
+    public String queueEdited;
     public String queueReset;
     public String queueStarted;
     public String queueStopped;
