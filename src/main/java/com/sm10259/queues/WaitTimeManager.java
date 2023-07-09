@@ -1,0 +1,46 @@
+package com.sm10259.queues;
+
+import java.io.File;
+import java.util.List;
+
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+
+import com.sm10259.queues.utils.Feedback;
+
+public class WaitTimeManager
+{
+	private AttractionQueues plugin;
+	
+	public void getWaitTime(Player player, String name)
+	{
+		// Get the queue file.
+		File file = new File(AttractionQueues.getInstance().getDataFolder() + File.separator + "queues" + File.separator + name + ".yml");
+		
+		// Queue does not exist.
+		if(!file.exists())
+		{
+			Feedback.message(AttractionQueues.getStrings().queueNotFound)
+				.hasError(true)
+				.sender((CommandSender) player)
+				.sendFeedback();
+			return;
+		}
+		
+		// Loading the config and retrieving the player list
+		FileConfiguration config = YamlConfiguration.loadConfiguration(file);
+		int queueSize = config.getStringList("players").size();
+		int groupSize = config.getInt("group_size");
+		int waiter = config.getInt("waiter");
+		
+		double waitTime = queueSize / groupSize;
+		waitTime = Math.ceil(waitTime * waiter);
+		
+		Feedback.message("Wait Time: " + waitTime + " minutes.")
+			.hasError(false)
+			.sender((CommandSender) player)
+			.sendFeedback();
+	}
+}
