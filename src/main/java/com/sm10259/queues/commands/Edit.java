@@ -49,6 +49,7 @@ public class Edit extends QueueCommand
 		
 		// Name property cannot be edited.
 		if(args[1].equalsIgnoreCase("name")
+				|| args[1].equalsIgnoreCase("commands")
 				|| args[1].equalsIgnoreCase("players")
 				|| args[1].equalsIgnoreCase("enabled")
 				|| args[1].equalsIgnoreCase("active"))
@@ -79,7 +80,6 @@ public class Edit extends QueueCommand
 				value = (new StringBuilder()).append(value).append(args[i] + " ").toString();
 			}
 			
-			AttractionQueues.getInstance().getLogger().info(value);
 			config.set(args[1], value);
 		}
 		
