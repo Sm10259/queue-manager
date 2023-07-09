@@ -32,7 +32,7 @@ public class TestCreate
         plugin = MockBukkit.load(AttractionQueues.class);
         
         // Load the config.
-        config = plugin.getConfig();
+        setConfig(plugin.getConfig());
         
         player = server.addPlayer();
     }
@@ -92,4 +92,12 @@ public class TestCreate
     	assertTrue(player.nextMessage().contains("A queue with the name foo already exists"));
     	player.assertNoMoreSaid();
     }
+
+	public FileConfiguration getConfig() {
+		return config;
+	}
+
+	public void setConfig(FileConfiguration config) {
+		this.config = config;
+	}
 }
