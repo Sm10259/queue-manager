@@ -11,7 +11,9 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import com.sm10259.queues.AttractionQueues;
+import com.sm10259.queues.WaitTimeManager;
 import com.sm10259.queues.commands.Join;
+import com.sm10259.queues.commands.Leave;
 
 public class EventListener implements Listener
 {
@@ -39,18 +41,20 @@ public class EventListener implements Listener
 		}
 		
 		Sign sign = (Sign) block.getState();
+		Player player = e.getPlayer();
 		
 		if (sign.getLine(0).equalsIgnoreCase("§1[Queue]"))
 		{
-			String queue_name = sign.getLine(1);
-			new Join().join(queue_name, e.getPlayer().getName(), (CommandSender) e.getPlayer());
+			String name = sign.getLine(1);
+			new Join().join(name, e.getPlayer().getName(), (CommandSender) e.getPlayer());
 			
 			return;
 		}
 		
 		if (sign.getLine(0).equalsIgnoreCase("§1[Wait Time]"))
 		{
-			String queue_name = sign.getLine(1);
+			String name = sign.getLine(1);
+			new WaitTimeManager().getWaitTime(player, name);
 			
 			return;
 		}
@@ -61,5 +65,7 @@ public class EventListener implements Listener
 	public void onPlayerQuit(PlayerQuitEvent e)
 	{
 		Player p = e.getPlayer();
+		
+		//new Leave().onCommand(p, null);
 	}
 }
