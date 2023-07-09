@@ -88,23 +88,47 @@ public class TestJoin
     {
     	// Grant permissions
     	player.addAttachment(plugin, "attractionqueues.create", true);
+    	player.addAttachment(plugin, "attractionqueues.edit", true);
     	player.addAttachment(plugin, "attractionqueues.join", true);
     	
     	// Create the queue
     	player.performCommand("queue create foo");
-    	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
+    	player.assertNoMoreSaid();
+    	
+    	// Add a command to the queue.
+    	player.performCommand("queue edit foo data bar");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
+    	player.assertNoMoreSaid();
+    	
+    	// Disable auto start.
+    	player.performCommand("queue edit foo auto_start true");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
     	player.assertNoMoreSaid();
     	
     	// Join the queue
     	player.performCommand("queue join foo");
-    	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueJoined));
     	assertTrue(player.nextMessage().contains("Waiting"));
     	player.assertNoMoreSaid();
     	
-    	server.getScheduler().performTicks(200L);
-    	server.getScheduler().performOneTick();
+    	server.getScheduler().performTicks(220L);
+    	assertTrue(player.nextMessage().contains("Your group has been called for"));
+    	player.assertNoMoreSaid();
+    	
+    	// Disable auto start.
+    	player.performCommand("queue edit foo auto_start false");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
+    	player.assertNoMoreSaid();
+    	
+    	// Join the queue
+    	player.performCommand("queue join foo");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueJoined));
+    	player.assertNoMoreSaid();
+    	
+    	// Ensure queue does not start again
+    	server.getScheduler().performTicks(220L);
+    	player.assertNoMoreSaid();
     }
     
     @Test
