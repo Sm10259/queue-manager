@@ -36,7 +36,7 @@ public class QueueManager
 		time = config.getInt("waiter");
 		total_groups = config.getInt("total_groups");
 		group_size = config.getInt("group_size");
-		data = config.getString("data");
+		data = config.getString("commands");
 		
 		TaskManager.newData(data).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(time);
 	}
@@ -57,7 +57,7 @@ public class QueueManager
 		time = config.getInt("waiter");
 		total_groups = config.getInt("total_groups");
 		group_size = config.getInt("group_size");
-		data = config.getString("data");
+		data = config.getString("commands");
 		
 		TaskManager.newData(data).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(1);
 	}

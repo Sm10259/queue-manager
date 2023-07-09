@@ -78,6 +78,7 @@ public class TestStart
     	player.addAttachment(plugin, "attractionqueues.create", true);
     	player.addAttachment(plugin, "attractionqueues.join", true);
     	player.addAttachment(plugin, "attractionqueues.edit", true);
+    	player.addAttachment(plugin, "attractionqueues.add", true);
     	player.addAttachment(plugin, "attractionqueues.start", true);
     	player.addAttachment(plugin, "attractionqueues.list", true);
     	
@@ -92,8 +93,8 @@ public class TestStart
     	player.assertNoMoreSaid();
     	
     	// Add a command to the queue.
-    	player.performCommand("queue edit foo data queue list");
-    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
+    	player.performCommand("queue add foo command bar");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCommandAdded));
     	player.assertNoMoreSaid();
     	
     	// Join the queue.
