@@ -1,4 +1,4 @@
-package com.sm10259.queues;
+package com.sm10259.queues.events;
 
 import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
@@ -10,6 +10,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
+import com.sm10259.queues.AttractionQueues;
 import com.sm10259.queues.commands.Join;
 
 public class EventListener implements Listener
@@ -24,27 +25,34 @@ public class EventListener implements Listener
 	// On join from sign
 	@EventHandler
 	public void onPlayerInteract(PlayerInteractEvent e)
-	{
-		if(e.getAction() == Action.RIGHT_CLICK_BLOCK)
+	{	
+		if(e.getAction() != Action.RIGHT_CLICK_BLOCK)
 		{
-			Block block = e.getClickedBlock();
+			return;
+		}
+		
+		Block block = e.getClickedBlock();
+		
+		if(!block.getType().name().contains("_SIGN"))
+		{
+			return;
+		}
+		
+		Sign sign = (Sign) block.getState();
+		
+		if (sign.getLine(0).equalsIgnoreCase("§1[Queue]"))
+		{
+			String queue_name = sign.getLine(1);
+			new Join().join(queue_name, e.getPlayer().getName(), (CommandSender) e.getPlayer());
 			
-			if (block.getType().name().contains("_SIGN"))
-			{
-				Sign sign = (Sign) block.getState();
-				
-				if (sign.getLine(0).equalsIgnoreCase("§1[Queue]"))
-				{
-					String queue_name = sign.getLine(1);
-					new Join().join(queue_name, e.getPlayer().getName(), (CommandSender) e.getPlayer());
-				}
-				
-				else if (sign.getLine(0).equalsIgnoreCase("§1[Wait Time]"))
-				{
-					String queue_name = sign.getLine(1);
-				}
-			}
+			return;
+		}
+		
+		if (sign.getLine(0).equalsIgnoreCase("§1[Wait Time]"))
+		{
+			String queue_name = sign.getLine(1);
 			
+			return;
 		}
 	}
 	

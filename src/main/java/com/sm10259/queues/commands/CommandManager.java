@@ -27,6 +27,7 @@ public class CommandManager implements CommandExecutor
         cmds.add(new Delete());
         cmds.add(new Edit());
         cmds.add(new Help());
+        cmds.add(new Info());
         cmds.add(new Join());
         cmds.add(new Leave());
         cmds.add(new List());
@@ -37,11 +38,23 @@ public class CommandManager implements CommandExecutor
 	
 	public boolean onCommand(CommandSender sender, Command cmd, String alias, String[] args)
 	{
-		if (cmd.getName().equalsIgnoreCase("queue") || cmd.getName().equalsIgnoreCase("queues")
-				|| cmd.getName().equalsIgnoreCase("boardinggroup"))
+		if (cmd.getName().equalsIgnoreCase("queue")
+				|| cmd.getName().equalsIgnoreCase("queues")
+				|| cmd.getName().equalsIgnoreCase("boardinggroup")
+				|| cmd.getName().equalsIgnoreCase("virtualqueue")
+				|| cmd.getName().equalsIgnoreCase("vq"))
 		{
 			if (args.length == 0)
 			{
+				Feedback.message(String.format("%s version %s. For help, use /queue help",
+						AttractionQueues.getInstance().getName(),
+						AttractionQueues.getInstance().getDescription().getVersion()))
+					.hasError(false)
+					.sender(sender)
+					.sendFeedback();
+				return true;
+				
+				/*
 				int timer = 0;
 				Feedback.message(ChatColor.WHITE + "AttractionQueues Help Menu")
 	    			.hasError(false)
@@ -83,6 +96,7 @@ public class CommandManager implements CommandExecutor
                 }
                 
                 return true;
+                */
 			}
 			
 			QueueCommand wanted = null;

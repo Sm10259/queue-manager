@@ -9,3 +9,4 @@ description: Create queues to manage access to a ride or area.
 commands:
     queue:
         description: Base command for Queues.
+        aliases: [queues, boardinggroup, virtualqueue, vq]

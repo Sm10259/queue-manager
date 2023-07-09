@@ -11,8 +11,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.plugin.java.JavaPluginLoader;
 
 import com.sm10259.queues.commands.CommandManager;
-import com.sm10259.queues.strings.StringManager;
-import com.sm10259.queues.strings.Strings;
+import com.sm10259.queues.events.*;
+import com.sm10259.queues.strings.*;
 
 public class AttractionQueues extends JavaPlugin implements Listener
 {
@@ -57,8 +57,10 @@ public class AttractionQueues extends JavaPlugin implements Listener
 			file.mkdir();
 		
 		getCommand("queue").setExecutor(commandManager);
-		//getCommand("queues").setExecutor(commandManager);
-		//getCommand("boardinggroup").setExecutor(commandManager);
+		/*getCommand("queues").setExecutor(commandManager);
+		getCommand("boardinggroup").setExecutor(commandManager);
+		getCommand("virtualqueue").setExecutor(commandManager);
+		getCommand("vq").setExecutor(commandManager);*/
 	}
 	
 	@Override
