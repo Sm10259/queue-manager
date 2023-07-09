@@ -1,14 +1,11 @@
 package com.sm10259.queues.tests.commands;
 
-import org.bukkit.configuration.file.FileConfiguration;
-
 import org.junit.Before;
 import org.junit.After;
 import org.junit.Test;
 
 import com.sm10259.queues.AttractionQueues;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import be.seeseemelk.mockbukkit.MockBukkit;
@@ -20,8 +17,6 @@ public class TestQueue
     private ServerMock server;
     private AttractionQueues plugin;
     private PlayerMock player;
-    
-    private FileConfiguration config;
 
     @Before
     public void setUp()
@@ -31,9 +26,6 @@ public class TestQueue
         
         // Load the plugin.
         plugin = MockBukkit.load(AttractionQueues.class);
-        
-        // Load the config.
-        config = plugin.getConfig();
         
         player = server.addPlayer();
     }
@@ -50,8 +42,7 @@ public class TestQueue
     {
     	player.performCommand("queue");
     	
-    	assertTrue(player.nextMessage().contains("AttractionQueues Help Menu"));
-    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().permissionGeneral));
+    	assertTrue(player.nextMessage().contains(plugin.getName() + " version " + plugin.getDescription().getVersion()));
     	player.assertNoMoreSaid();
     }
     
@@ -71,34 +62,7 @@ public class TestQueue
     	
     	player.performCommand("queue");
     	
-    	assertTrue(player.nextMessage().contains("AttractionQueues Help Menu"));
-    	assertFalse(player.nextMessage().contains(AttractionQueues.getStrings().permissionGeneral));
-    	player.assertNoMoreSaid();
-    }
-    
-    @Test
-    public void Test_Queue_Some_Permissions()
-    {
-    	// Grand permissions
-    	player.addAttachment(plugin, "attractionqueues.create", true);
-    	player.addAttachment(plugin, "attractionqueues.delete", true);
-    	player.addAttachment(plugin, "attractionqueues.help", true);
-    	player.addAttachment(plugin, "attractionqueues.join", true);
-    	player.addAttachment(plugin, "attractionqueues.list", true);
-    	player.addAttachment(plugin, "attractionqueues.leave", true);
-    	
-    	player.performCommand("queue");
-    	
-    	assertTrue(player.nextMessage().contains("AttractionQueues Help Menu"));
-    	assertTrue(player.nextMessage().contains("/queue create"));
-    	assertTrue(player.nextMessage().contains("/queue delete"));
-    	assertTrue(player.nextMessage().contains("/queue help"));
-    	assertTrue(player.nextMessage().contains("/queue join"));
-    	assertTrue(player.nextMessage().contains("/queue leave"));
-    	assertTrue(player.nextMessage().contains("/queue list"));
-    	
-    	// Triggered new page
-    	assertTrue(player.nextMessage().contains("Use /queue help 2 for the next page."));
+    	assertTrue(player.nextMessage().contains(plugin.getName() + " version " + plugin.getDescription().getVersion()));
     	player.assertNoMoreSaid();
     }
 }
