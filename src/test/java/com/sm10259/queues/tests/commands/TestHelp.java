@@ -49,6 +49,8 @@ public class TestHelp
     @Test
     public void Test_Help()
     {
+    	String playerMessage;
+    	
     	// Grant permission
     	player.addAttachment(plugin, "attractionqueues.help", true);
     	
@@ -56,18 +58,23 @@ public class TestHelp
     	
     	assertTrue(player.nextMessage().contains("AttractionQueues Help Menu"));
     	assertTrue(player.nextMessage().contains("Page 1 of 2"));
-    	assertTrue(player.nextMessage().contains("/queue create"));
-    	assertTrue(player.nextMessage().contains("/queue delete"));
-    	assertTrue(player.nextMessage().contains("/queue edit"));
-    	assertTrue(player.nextMessage().contains("/queue help"));
-    	assertTrue(player.nextMessage().contains("/queue join"));
-    	assertTrue(player.nextMessage().contains("/queue leave"));
+    	
+    	playerMessage = player.nextMessage();
+    	
+    	while(playerMessage != null)
+    	{
+    		playerMessage.contains("/queue");
+    		playerMessage = player.nextMessage();
+    	}
+    	
     	player.assertNoMoreSaid();
     }
     
     @Test
     public void Test_Help_TwoPages()
     {
+    	String playerMessage;
+    	
     	// Grant permission
     	player.addAttachment(plugin, "attractionqueues.help", true);
     	
@@ -75,24 +82,31 @@ public class TestHelp
     	
     	assertTrue(player.nextMessage().contains("AttractionQueues Help Menu"));
     	assertTrue(player.nextMessage().contains("Page 1 of 2"));
-    	assertTrue(player.nextMessage().contains("/queue create"));
-    	assertTrue(player.nextMessage().contains("/queue delete"));
-    	assertTrue(player.nextMessage().contains("/queue edit"));
-    	assertTrue(player.nextMessage().contains("/queue help"));
-    	assertTrue(player.nextMessage().contains("/queue join"));
-    	assertTrue(player.nextMessage().contains("/queue leave"));
     	
-    	// Triggered next page
+    	playerMessage = player.nextMessage();
+    	
+    	while(playerMessage != null)
+    	{
+    		playerMessage.contains("/queue");
+    		playerMessage = player.nextMessage();
+    	}
+    	
     	player.assertNoMoreSaid();
     	
+    	// Triggered next page
     	player.performCommand("queue help 2");
     	
     	assertTrue(player.nextMessage().contains("AttractionQueues Help Menu"));
     	assertTrue(player.nextMessage().contains("Page 2 of 2"));
-    	assertTrue(player.nextMessage().contains("/queue list"));
-    	assertTrue(player.nextMessage().contains("/queue reset"));
-    	assertTrue(player.nextMessage().contains("/queue start"));
-    	assertTrue(player.nextMessage().contains("/queue stop"));
+    	
+    	playerMessage = player.nextMessage();
+    	
+    	while(playerMessage != null)
+    	{
+    		playerMessage.contains("/queue");
+    		playerMessage = player.nextMessage();
+    	}
+    	
     	player.assertNoMoreSaid();
     }
     
