@@ -32,7 +32,7 @@ public class TestAdd
         plugin = MockBukkit.load(AttractionQueues.class);
         
         // Load the config.
-        config = plugin.getConfig();
+        setConfig(plugin.getConfig());
         
         player = server.addPlayer();
     }
@@ -118,4 +118,12 @@ public class TestAdd
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCommandAdded));
     	player.assertNoMoreSaid();
     }
+
+	public FileConfiguration getConfig() {
+		return config;
+	}
+
+	public void setConfig(FileConfiguration config) {
+		this.config = config;
+	}
 }

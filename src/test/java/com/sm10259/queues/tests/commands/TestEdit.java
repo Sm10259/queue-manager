@@ -32,7 +32,7 @@ public class TestEdit
         plugin = MockBukkit.load(AttractionQueues.class);
         
         // Load the config.
-        config = plugin.getConfig();
+        setConfig(plugin.getConfig());
         
         player = server.addPlayer();
     }
@@ -151,4 +151,12 @@ public class TestEdit
     	assertTrue(player.nextMessage().contains("property cannot be edited."));
     	player.assertNoMoreSaid();
     }
+
+	public FileConfiguration getConfig() {
+		return config;
+	}
+
+	public void setConfig(FileConfiguration config) {
+		this.config = config;
+	}
 }
