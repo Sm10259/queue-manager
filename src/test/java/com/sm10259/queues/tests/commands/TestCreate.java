@@ -66,36 +66,12 @@ public class TestCreate
     }
     
     @Test
-    public void Test_Create_OneArg_Fails()
-    {
-    	// Grant permission
-    	player.addAttachment(plugin, "attractionqueues.create", true);
-    	
-    	player.performCommand("queue create foo");
-    	
-    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().commandTooFewArguments));
-    	player.assertNoMoreSaid();
-    }
-    
-    @Test
-    public void Test_Create_TwoArgs_Fails()
-    {
-    	// Grant permission
-    	player.addAttachment(plugin, "attractionqueues.create", true);
-    	
-    	player.performCommand("queue create foo bar");
-    	
-    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().commandTooFewArguments));
-    	player.assertNoMoreSaid();
-    }
-    
-    @Test
     public void Test_Create()
     {
     	// Grand permission
     	player.addAttachment(plugin, "attractionqueues.create", true);
     	
-    	player.performCommand("queue create foo bar baz");
+    	player.performCommand("queue create foo");
     	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
     	player.assertNoMoreSaid();
@@ -107,12 +83,12 @@ public class TestCreate
     	// Grand permission
     	player.addAttachment(plugin, "attractionqueues.create", true);
     	
-    	player.performCommand("queue create foo bar baz");
+    	player.performCommand("queue create foo");
     	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
     	player.assertNoMoreSaid();
     	
-    	player.performCommand("queue create foo bar baz");
+    	player.performCommand("queue create foo");
     	assertTrue(player.nextMessage().contains("A queue with the name foo already exists"));
     	player.assertNoMoreSaid();
     }

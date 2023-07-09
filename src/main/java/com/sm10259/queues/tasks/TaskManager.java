@@ -2,6 +2,7 @@ package com.sm10259.queues.tasks;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.bukkit.Bukkit;
@@ -55,13 +56,14 @@ public class TaskManager
 		Bukkit.getScheduler().runTaskLater(AttractionQueues.getInstance(), new Runnable()
 		{
 			public void run()
-			{
+			{	
 				// Get players who will be called in the current group.
 				File file = new File(AttractionQueues.getInstance().getDataFolder() + File.separator + "queues" + File.separator + queue + ".yml");
 				
 				// Loading the config and retrieving the player list.
 				FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 				List<String> playerList = config.getStringList("players");
+				List<String> calledPlayers = config.getStringList("players");
 				
 				// Retrieve queue parameters.
 				int total_groups = config.getInt("total_groups");
@@ -88,11 +90,13 @@ public class TaskManager
 	        		// Have the player execute the command associated with the queue.
 					player.performCommand(data);
 					
-					// Delete the current player.
-					playerList.remove(i);
+					// Record the position of the current player.
+					calledPlayers.remove(playerList.get(i));
 				}
 				
-				config.set("players", playerList);
+				config.set("players", null);
+				
+				config.set("players", calledPlayers);
 				
 				try
 				{

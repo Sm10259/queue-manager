@@ -58,10 +58,10 @@ public class TestHelp
     	assertTrue(player.nextMessage().contains("Page 1 of 2"));
     	assertTrue(player.nextMessage().contains("/queue create"));
     	assertTrue(player.nextMessage().contains("/queue delete"));
+    	assertTrue(player.nextMessage().contains("/queue edit"));
     	assertTrue(player.nextMessage().contains("/queue help"));
     	assertTrue(player.nextMessage().contains("/queue join"));
     	assertTrue(player.nextMessage().contains("/queue leave"));
-    	assertTrue(player.nextMessage().contains("/queue list"));
     	player.assertNoMoreSaid();
     }
     
@@ -77,10 +77,10 @@ public class TestHelp
     	assertTrue(player.nextMessage().contains("Page 1 of 2"));
     	assertTrue(player.nextMessage().contains("/queue create"));
     	assertTrue(player.nextMessage().contains("/queue delete"));
+    	assertTrue(player.nextMessage().contains("/queue edit"));
     	assertTrue(player.nextMessage().contains("/queue help"));
     	assertTrue(player.nextMessage().contains("/queue join"));
     	assertTrue(player.nextMessage().contains("/queue leave"));
-    	assertTrue(player.nextMessage().contains("/queue list"));
     	
     	// Triggered next page
     	player.assertNoMoreSaid();
@@ -89,6 +89,7 @@ public class TestHelp
     	
     	assertTrue(player.nextMessage().contains("AttractionQueues Help Menu"));
     	assertTrue(player.nextMessage().contains("Page 2 of 2"));
+    	assertTrue(player.nextMessage().contains("/queue list"));
     	assertTrue(player.nextMessage().contains("/queue reset"));
     	assertTrue(player.nextMessage().contains("/queue start"));
     	assertTrue(player.nextMessage().contains("/queue stop"));

@@ -13,16 +13,16 @@ on:
     branches:
     - main
     - develop
-    - release/*
-    - feature/*
-    - bugfix/*
+    - 'release-**'
+    - 'feature-**'
+    - 'bugfix-**'
   pull_request:
     branches:
     - main
     - develop
-    - release/*
-    - feature/*
-    - bugfix/*
+    - 'release-**'
+    - 'feature-**'
+    - 'bugfix-**'
 
 jobs:
   build:
