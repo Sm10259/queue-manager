@@ -22,7 +22,6 @@ public class Add extends QueueCommand
 	@Override
 	public void onCommand(CommandSender sender, String[] args)
 	{
-		AttractionQueues.getInstance().getLogger().info("" + args.length);
 		// Incorrect amount of arguments, expecting 3.
 		if(args.length < 3)
 		{
@@ -80,7 +79,7 @@ public class Add extends QueueCommand
 			return;
 		}
 		
-		Feedback.message(AttractionQueues.getStrings().queueEdited)
+		Feedback.message(AttractionQueues.getStrings().queueCommandAdded)
 		.hasError(false)
 		.sender(sender)
 		.sendFeedback();

@@ -94,7 +94,7 @@ public class TestStart
     	
     	// Add a command to the queue.
     	player.performCommand("queue add foo command bar");
-    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCommandAdded));
     	player.assertNoMoreSaid();
     	
     	// Join the queue.
