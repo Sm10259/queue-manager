@@ -32,6 +32,7 @@ public class Strings
     public String childDestroyed;
     public String queueCreated;
     public String queueRemoved;
+    public String queueCommandAdded;
     public String queueEdited;
     public String queueReset;
     public String queueStarted;

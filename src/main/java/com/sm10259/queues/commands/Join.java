@@ -15,9 +15,9 @@ import com.sm10259.queues.utils.Feedback;
 
 /*
  * Join a queue
- * Alias: add
+ * Alias: j
  */
-@CommandInfo(description = "Join a queue", usage = "<queue name> [player]", aliases = {"join", "add"},
+@CommandInfo(description = "Join a queue", usage = "<queue name> [player]", aliases = {"join", "j"},
 	permission = "join", canUseInConsole = true, canUseInCommandBlock = true)
 public class Join extends QueueCommand
 {
@@ -82,6 +82,7 @@ public class Join extends QueueCommand
 		}
 		
 		playerList.add(player);
+		config.set("players", "");
 		config.set("players", playerList);
 		
 		try

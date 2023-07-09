@@ -87,8 +87,8 @@ public class TaskManager
 						.sender((CommandSender)player)
 						.sendFeedback();
 	        		
-	        		// Have the player execute the command associated with the queue.
-					player.performCommand(data);
+	        		// Have the server execute the command associated with the queue.
+					instance.getServer().dispatchCommand(instance.getServer().getConsoleSender(), data);
 					
 					// Record the position of the current player.
 					calledPlayers.remove(playerList.get(i));
