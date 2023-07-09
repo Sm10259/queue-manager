@@ -50,13 +50,7 @@ public class Create extends QueueCommand
 		
 		FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 		
-		// Store the data
-		String data_string = "";
-		//for(int i = 2; i < args.length; i++)
-		//	data_string = (new StringBuilder()).append(data_string).append(args[i] + " ").toString();
-		
 		config.set("name", args[0]);
-		//config.set("type", args[1]);
 		
 		/*
 		 * THIS IS TEMPORARY UNTIL THE GUI IS BUILT
