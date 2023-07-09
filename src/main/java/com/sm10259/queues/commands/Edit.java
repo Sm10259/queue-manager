@@ -61,21 +61,26 @@ public class Edit extends QueueCommand
 			return;
 		}
 		
-		// Set the property.
-		String value = args[2];
-		
 		// Convert booleans to boolean
-		if(value.equalsIgnoreCase("true"))
+		if(args[2].equalsIgnoreCase("true"))
 		{
 			config.set(args[1], true);
 		}
-		else if(value.equalsIgnoreCase("false"))
+		else if(args[2].equalsIgnoreCase("false"))
 		{
 			config.set(args[1], false);
 		}
 		else
 		{
-			config.set(args[1], args[2]);
+			// Set the data property.
+			String value = "";
+			for(int i = 2; i < args.length; i++)
+			{
+				value = (new StringBuilder()).append(value).append(args[i] + " ").toString();
+			}
+			
+			AttractionQueues.getInstance().getLogger().info(value);
+			config.set(args[1], value);
 		}
 		
 		// Try to save the file.
