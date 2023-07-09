@@ -56,14 +56,14 @@ public class TaskManager
 		Bukkit.getScheduler().runTaskLater(AttractionQueues.getInstance(), new Runnable()
 		{
 			public void run()
-			{
+			{	
 				// Get players who will be called in the current group.
 				File file = new File(AttractionQueues.getInstance().getDataFolder() + File.separator + "queues" + File.separator + queue + ".yml");
 				
 				// Loading the config and retrieving the player list.
 				FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 				List<String> playerList = config.getStringList("players");
-				List<Integer> playerPositions = new ArrayList<Integer>();
+				List<String> calledPlayers = config.getStringList("players");
 				
 				// Retrieve queue parameters.
 				int total_groups = config.getInt("total_groups");
@@ -91,13 +91,12 @@ public class TaskManager
 					player.performCommand(data);
 					
 					// Record the position of the current player.
-					playerPositions.add(i);
+					calledPlayers.remove(playerList.get(i));
 				}
 				
-				// Delete the players who were called
-				playerList.removeAll(playerPositions);
+				config.set("players", null);
 				
-				config.set("players", playerList);
+				config.set("players", calledPlayers);
 				
 				try
 				{

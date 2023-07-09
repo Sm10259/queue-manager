@@ -59,11 +59,6 @@ public class QueueManager
 		group_size = config.getInt("group_size");
 		data = config.getString("data");
 		
-		TaskManager.newData(data).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(0);
-	}
-	
-	public void stop()
-	{
-		
+		TaskManager.newData(data).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(1);
 	}
 } 
