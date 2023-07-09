@@ -90,6 +90,7 @@ public class TestJoin
     	player.addAttachment(plugin, "attractionqueues.create", true);
     	player.addAttachment(plugin, "attractionqueues.edit", true);
     	player.addAttachment(plugin, "attractionqueues.join", true);
+    	player.addAttachment(plugin, "attractionqueues.add", true);
     	
     	// Create the queue
     	player.performCommand("queue create foo");
@@ -97,7 +98,7 @@ public class TestJoin
     	player.assertNoMoreSaid();
     	
     	// Add a command to the queue.
-    	player.performCommand("queue edit foo data bar");
+    	player.performCommand("queue add foo command bar");
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
     	player.assertNoMoreSaid();
     	
