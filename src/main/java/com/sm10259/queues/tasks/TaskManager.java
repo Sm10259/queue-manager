@@ -68,6 +68,7 @@ public class TaskManager
 				// Retrieve queue parameters.
 				int total_groups = config.getInt("total_groups");
 				int group_size = config.getInt("group_size");
+				String display_name = config.getString("display_name");
 				
 				// Calculate current group size.
 				int current_group_size = Math.min(group_size, playerList.size());
@@ -80,7 +81,7 @@ public class TaskManager
 					
 					// Notify the player that their group has been called.
 	        		String msg = AttractionQueues.getInstance().getConfig().getString("messages.group_call");
-	        		msg = msg.replace("%queue_name%", queue);
+	        		msg = msg.replace("%queue_name%", display_name);
 	        		
 	        		Feedback.message(msg)
 						.hasError(false)
