@@ -16,6 +16,8 @@ public class WaitTimeManager
 	
 	public void getWaitTime(Player player, String name)
 	{
+		plugin = AttractionQueues.getInstance();
+		
 		// Get the queue file.
 		File file = new File(AttractionQueues.getInstance().getDataFolder() + File.separator + "queues" + File.separator + name + ".yml");
 		
@@ -31,16 +33,41 @@ public class WaitTimeManager
 		
 		// Loading the config and retrieving the player list
 		FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-		int queueSize = config.getStringList("players").size();
+		List<String> playerList = config.getStringList("players");
+		
+		int queueSize = playerList.size();
+		
+		if(queueSize < 1.0)
+		{
+			Feedback.message("No wait.")
+				.hasError(false)
+				.sender((CommandSender) player)
+				.sendFeedback();
+			
+			return;
+		}
+		
 		int groupSize = config.getInt("group_size");
+		
 		int waiter = config.getInt("waiter");
 		
-		double waitTime = queueSize / groupSize;
-		waitTime = Math.ceil(waitTime * waiter);
+		double groupCount = Math.ceil((double) queueSize / groupSize);
 		
-		Feedback.message("Wait Time: " + waitTime + " minutes.")
-			.hasError(false)
-			.sender((CommandSender) player)
-			.sendFeedback();
+		double waitTime = Math.ceil(groupCount * waiter);
+		
+		if(waitTime > 1.0)
+		{
+			Feedback.message("Wait Time: " + (int) Math.ceil(waitTime / 60.0) + " minutes.")
+				.hasError(false)
+				.sender((CommandSender) player)
+				.sendFeedback();
+		}
+		else
+		{
+			Feedback.message("Wait Time: " + (int) Math.ceil(waitTime / 60.0) + " minute.")
+				.hasError(false)
+				.sender((CommandSender) player)
+				.sendFeedback();
+		}
 	}
 }
