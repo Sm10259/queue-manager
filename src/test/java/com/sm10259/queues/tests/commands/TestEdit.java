@@ -120,6 +120,24 @@ public class TestEdit
     }
     
     @Test
+    public void Test_Edit_Rename()
+    {
+    	// Grant permission.
+    	player.addAttachment(plugin, "attractionqueues.edit", true);
+    	player.addAttachment(plugin, "attractionqueues.create", true);
+    	
+    	// Create the queue.
+    	player.performCommand("queue create foo");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
+    	player.assertNoMoreSaid();
+    	
+    	// Edit the queue.
+    	player.performCommand("queue edit foo display_name baz");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
+    	player.assertNoMoreSaid();
+    }
+    
+    @Test
     public void Test_Edit_RestrictedProperty_Fails()
     {
     	// Grant permission.

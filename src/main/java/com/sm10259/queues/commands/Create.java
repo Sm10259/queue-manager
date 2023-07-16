@@ -56,6 +56,7 @@ public class Create extends QueueCommand
 		 * THIS IS TEMPORARY UNTIL THE GUI IS BUILT
 		 */
 		// Set default values
+		config.set("display_name", args[0]);
 		config.set("command", "");
 		config.set("total_groups", 2);
 		config.set("group_size", 10);

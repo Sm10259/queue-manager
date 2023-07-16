@@ -9,6 +9,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 import com.sm10259.queues.AttractionQueues;
 import com.sm10259.queues.utils.Feedback;
+import com.sm10259.queues.utils.Numeric;
 
 /*
  * Edit a queue
@@ -70,6 +71,10 @@ public class Edit extends QueueCommand
 		else if(args[2].equalsIgnoreCase("false"))
 		{
 			config.set(args[1], false);
+		}
+		else if(new Numeric().isNumeric(args[2]))
+		{
+			config.set(args[1], Integer.parseInt(args[2]));
 		}
 		else
 		{

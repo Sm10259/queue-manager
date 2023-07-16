@@ -5,6 +5,7 @@ import org.junit.After;
 import org.junit.Test;
 
 import com.sm10259.queues.AttractionQueues;
+import com.sm10259.queues.WaitTimeManager;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -28,7 +29,7 @@ public class TestJoin
         plugin = MockBukkit.load(AttractionQueues.class);
         
         player = server.addPlayer();
-        player.setName("alpha");
+        player.setName("admin");
     }
 
     @After
@@ -157,5 +158,48 @@ public class TestJoin
     	
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().alreadyInQueue));
     	player.assertNoMoreSaid();
+    }
+    
+    @Test
+    public void Test_Join_MultiplePlayers()
+    {
+    	// Grant permissions to our admin
+    	player.addAttachment(plugin, "attractionqueues.create", true);
+    	player.addAttachment(plugin, "attractionqueues.edit", true);
+    	player.addAttachment(plugin, "attractionqueues.add", true);
+    	player.addAttachment(plugin, "attractionqueues.join", true);
+    	
+    	// Create the queue
+    	player.performCommand("queue create foo");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
+    	player.assertNoMoreSaid();
+    	
+    	// Disable auto start.
+    	player.performCommand("queue edit foo auto_start false");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueEdited));
+    	player.assertNoMoreSaid();
+    	
+    	// Add a command to the queue.
+    	player.performCommand("queue add foo command bar");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCommandAdded));
+    	player.assertNoMoreSaid();
+    	
+    	// Add 25 players to the server
+    	server.setPlayers(25);
+    	
+    	// Add each player to the queue.
+    	for(int i = 0; i < 25; i++)
+    	{
+    		PlayerMock currentPlayer = server.getPlayer(i);
+    		currentPlayer.addAttachment(plugin, "attractionqueues.join", true);
+    		
+    		// Join the queue
+    		currentPlayer.performCommand("queue join foo");
+    		assertTrue(currentPlayer.nextMessage().contains(AttractionQueues.getStrings().queueJoined));
+    		currentPlayer.assertNoMoreSaid();
+    	}
+    	
+    	// Check wait time
+    	new WaitTimeManager().getWaitTime(player, "foo");
     }
 }
