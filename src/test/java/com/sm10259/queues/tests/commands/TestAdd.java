@@ -118,6 +118,29 @@ public class TestAdd
     	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCommandAdded));
     	player.assertNoMoreSaid();
     }
+    
+    @Test
+    public void Test_Add_Multiple()
+    {
+    	// Grant permission.
+    	player.addAttachment(plugin, "attractionqueues.add", true);
+    	player.addAttachment(plugin, "attractionqueues.create", true);
+    	
+    	// Create the queue.
+    	player.performCommand("queue create foo");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCreated));
+    	player.assertNoMoreSaid();
+    	
+    	// Add a command.
+    	player.performCommand("queue add foo command bar");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCommandAdded));
+    	player.assertNoMoreSaid();
+    	
+    	// Add a second command.
+    	player.performCommand("queue add foo command baz");
+    	assertTrue(player.nextMessage().contains(AttractionQueues.getStrings().queueCommandAdded));
+    	player.assertNoMoreSaid();
+    }
 
 	public FileConfiguration getConfig() {
 		return config;
