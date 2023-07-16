@@ -16,7 +16,7 @@ public class WaitTimeManager
 	
 	public void getWaitTime(Player player, String name)
 	{
-		plugin = AttractionQueues.getInstance();
+		setPlugin(AttractionQueues.getInstance());
 		
 		// Get the queue file.
 		File file = new File(AttractionQueues.getInstance().getDataFolder() + File.separator + "queues" + File.separator + name + ".yml");
@@ -69,5 +69,13 @@ public class WaitTimeManager
 				.sender((CommandSender) player)
 				.sendFeedback();
 		}
+	}
+
+	public AttractionQueues getPlugin() {
+		return plugin;
+	}
+
+	public void setPlugin(AttractionQueues plugin) {
+		this.plugin = plugin;
 	}
 }
