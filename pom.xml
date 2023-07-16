@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.sm10259</groupId>
   <artifactId>AttractionQueues</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.2.0-SNAPSHOT</version>
   <name>AttractionQueues</name>
   <description>Manage access to areas or start ride and show sequences with a timedelayed queue.</description>
   <properties>
