@@ -113,7 +113,7 @@ public class Join extends QueueCommand
 				.hasError(false)
 				.sender(sender)
 				.sendFeedback();
-			TaskManager.newData(queue_name).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleQueueStart(delay);
+			TaskManager.newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleQueueStart(delay);
 		}
 		
 		return;

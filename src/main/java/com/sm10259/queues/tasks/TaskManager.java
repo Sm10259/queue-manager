@@ -19,23 +19,16 @@ public class TaskManager
 {
 	public AttractionQueues instance;
 	public CommandSender sender;
-	private static String data;
 	public String queue;
 	
-	private TaskManager(String _data)
-	{
-		this.data = _data;
-	}
-	
-	public static TaskManager newData(String _data)
-	{
-		return new TaskManager(_data);
-	}
-	
-	public TaskManager newQueue(String _queue)
+	private TaskManager(String _queue)
 	{
 		this.queue = _queue;
-		return this;
+	}
+	
+	public static TaskManager newQueue(String _queue)
+	{
+		return new TaskManager(_queue);
 	}
 	
 	public TaskManager newSender(CommandSender _sender)
@@ -64,6 +57,7 @@ public class TaskManager
 				FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 				List<String> playerList = config.getStringList("players");
 				List<String> calledPlayers = config.getStringList("players");
+				List<String> commands = config.getStringList("commands");
 				
 				// Retrieve queue parameters.
 				int total_groups = config.getInt("total_groups");
@@ -88,8 +82,11 @@ public class TaskManager
 						.sender((CommandSender)player)
 						.sendFeedback();
 	        		
-	        		// Have the server execute the command associated with the queue.
-					instance.getServer().dispatchCommand(instance.getServer().getConsoleSender(), data);
+	        		// Have the server execute the command(s) associated with the queue.
+	        		for(String command : commands)
+	        		{
+	        			instance.getServer().dispatchCommand(instance.getServer().getConsoleSender(), command);
+	        		}
 					
 					// Record the position of the current player.
 					calledPlayers.remove(playerList.get(i));

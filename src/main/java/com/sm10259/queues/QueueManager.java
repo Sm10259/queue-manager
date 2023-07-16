@@ -38,7 +38,7 @@ public class QueueManager
 		group_size = config.getInt("group_size");
 		data = config.getString("commands");
 		
-		TaskManager.newData(data).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(time);
+		TaskManager.newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(time);
 	}
 	
 	public void startNoDelay(String queue_name)
@@ -59,6 +59,6 @@ public class QueueManager
 		group_size = config.getInt("group_size");
 		data = config.getString("commands");
 		
-		TaskManager.newData(data).newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(1);
+		TaskManager.newQueue(queue_name).newSender(sender).instance(AttractionQueues.getInstance()).scheduleCommand(1);
 	}
 } 
